@@ -1,5 +1,5 @@
 // Comercios: alta/edición, base filtrable, ficha y generador de mensaje de WhatsApp.
-import {$,esc,toast,loading,fillSelect,persist,restore,pager,debounce,openModal,closeModal,normWa,waUrl,armarMensaje} from "./utils.js";
+import {$,esc,toast,loading,fillSelect,persist,restore,pager,debounce,openModal,closeModal,normWa,waUrl,armarMensaje,getPlantillas,downloadCsv} from "./utils.js";
 import {list,add,upd,del} from "./firebase.js";
 import {cargarProvincias,cargarLocalidades} from "./ubicaciones.js";
 import {registrarContacto,confirmarEnvio} from "./historial.js";
@@ -36,12 +36,20 @@ export function renderBase(){
    <td class="acts"><button data-a="edit" title="Editar">✎</button><button data-a="del" title="Eliminar">🗑</button></td></tr>`).join("")||'<tr><td colspan="8" class="muted">No hay comercios con esos filtros. Cargá uno desde “Cargar comercios”.</td></tr>';
   pager($("#c-pager"),r.length,page,SIZE,p=>{page=p;renderBase()})}
 
+function exportCsv(){
+  const rows=[...comercios].sort((a,b)=>a.nombre.localeCompare(b.nombre,"es")).map(c=>[
+    c.id,c.nombre,c.rubro,c.provincia,c.ciudad,c.instagram,c.facebook,c.whatsapp,c.creado
+  ]);
+  downloadCsv(`comercios_tecnova_${new Date().toLocaleDateString("sv-SE")}.csv`,["ID","Comercio","Rubro","Provincia","Ciudad","Instagram","Facebook","WhatsApp","Creado"],rows);
+  toast(`${rows.length} comercios exportados`);
+}
+
 /* ---------- Ficha + mensaje ---------- */
-function ficha(c){openModal(`<h2>${esc(c.nombre)}</h2><dl><dt>Rubro</dt><dd>${esc(c.rubro)}</dd><dt>Ubicación</dt><dd>${esc(c.ciudad)}, ${esc(c.provincia)}</dd><dt>Instagram</dt><dd>${link(c.instagram,"https://instagram.com/")}</dd><dt>Facebook</dt><dd>${link(c.facebook,"https://facebook.com/")}</dd><dt>WhatsApp</dt><dd>${esc(c.whatsapp||"Sin número")}</dd></dl>
+function ficha(c){const plantillas=getPlantillas();openModal(`<h2>${esc(c.nombre)}</h2><dl><dt>Rubro</dt><dd>${esc(c.rubro)}</dd><dt>Ubicación</dt><dd>${esc(c.ciudad)}, ${esc(c.provincia)}</dd><dt>Instagram</dt><dd>${link(c.instagram,"https://instagram.com/")}</dd><dt>Facebook</dt><dd>${link(c.facebook,"https://facebook.com/")}</dd><dt>WhatsApp</dt><dd>${esc(c.whatsapp||"Sin número")}</dd></dl>
   <div class="row"><button class="sm" id="m-edit-c">✎ Editar comercio</button><button class="sm" id="m-del-c">🗑 Eliminar</button></div>
-  <div class="msg"><h3>MENSAJE COMERCIAL PARA WHATSAPP</h3><textarea id="m-msg" rows="12" readonly></textarea>
+  <div class="msg"><h3>MENSAJE COMERCIAL PARA WHATSAPP</h3><label class="message-picker">Elegí una plantilla<select id="m-template">${plantillas.map(p=>`<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join("")}</select></label><textarea id="m-msg" rows="12" readonly></textarea>
   <div class="row"><button class="btn ghost" id="m-copy">COPIAR MENSAJE</button><button class="btn ghost" id="m-edit">EDITAR MENSAJE</button><button class="btn" id="m-send">ENVIAR POR WHATSAPP</button></div><div id="m-conf"></div></div>`);
-  const ta=$("#m-msg");ta.value=armarMensaje(c);
+  const ta=$("#m-msg"),picker=$("#m-template"),setMessage=()=>{const p=plantillas.find(x=>x.id===picker.value)||plantillas[0];ta.value=armarMensaje(c,p.contenido);ta.readOnly=true};setMessage();picker.onchange=setMessage;
   $("#m-edit-c").onclick=()=>editar(c);$("#m-del-c").onclick=()=>borrar(c);
   $("#m-edit").onclick=()=>{ta.readOnly=false;ta.focus();toast("Ya podés editar el mensaje")};
   $("#m-copy").onclick=()=>navigator.clipboard.writeText(ta.value).then(()=>toast("Mensaje copiado"),()=>{ta.select();document.execCommand("copy");toast("Mensaje copiado")});
@@ -55,6 +63,7 @@ async function borrar(c){if(!confirm(`¿Eliminar "${c.nombre}"? El historial de 
 
 export async function initComercios(){
   $("#f-com").onsubmit=guardar;$("#f-clear").onclick=limpiar;
+  $("#c-csv").onclick=exportCsv;
   $("#f-prov").onchange=()=>cargarLocalidades($("#f-prov"),$("#f-ciudad")).catch(e=>toast("No se pudieron cargar las localidades: "+e.message,"err"));
   persist("base",$("#c-filters"),debounce(()=>{page=1;renderBase()}));
   $("#c-body").onclick=e=>{const tr=e.target.closest("tr[data-id]");if(!tr)return;const c=comercios.find(x=>x.id===tr.dataset.id),a=e.target.closest("button")?.dataset.a;

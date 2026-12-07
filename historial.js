@@ -1,6 +1,6 @@
 // Historial de contactos: registro, estados, filtros, tabla, reenvío y exportación CSV.
 import {$,$$,esc,toast,loading,fillSelect,persist,restore,pager,debounce,EST,openModal,hoy,waUrl} from "./utils.js";
-import {list,add,upd} from "./firebase.js";
+import {list,add,upd,del} from "./firebase.js";
 export let historial=[]; let page=1,restored=false; const SIZE=10;
 
 export async function loadHistorial(){historial=await list("historial_contactos");render();document.dispatchEvent(new Event("datos"))}
@@ -28,7 +28,7 @@ export function render(){
   if(!restored&&historial.length){restore("hist",$("#h-filters"));restored=true}
   const r=filtrados(),n=Math.max(1,Math.ceil(r.length/SIZE));if(page>n)page=n;
   $("#h-body").innerHTML=r.slice((page-1)*SIZE,page*SIZE).map(h=>`<tr data-id="${h.id}"><td>${esc(h.nombre)}${h.tipo==="recontacto"?' <small>(recontacto)</small>':""}</td><td>${esc(h.whatsapp)}</td><td>${esc(h.rubro)}</td><td>${esc(h.provincia)}</td><td>${esc(h.ciudad)}</td><td>${h.fecha} ${h.hora}</td>
-   <td><span class="st ${h.estado}">${EST[h.estado]}</span></td><td class="acts"><button data-a="ver">VER</button><button data-a="re">REENVIAR WHATSAPP</button>${h.estado==="pendiente"?'<button data-a="ok">Confirmar envío</button>':""}
+   <td><span class="st ${h.estado}">${EST[h.estado]}</span></td><td class="acts"><button data-a="ver">VER</button><button data-a="re">REENVIAR WHATSAPP</button>${h.estado==="pendiente"?'<button data-a="ok">Confirmar envío</button>':""}<button data-a="del" class="danger-action">ELIMINAR</button>
    <label class="sw"><input type="checkbox" data-a="resp" ${h.estado==="respondio"?"checked":""}>CLIENTE SE CONTACTÓ</label></td></tr>`).join("")||'<tr><td colspan="8" class="muted">Todavía no hay contactos registrados.</td></tr>';
   pager($("#h-pager"),r.length,page,SIZE,p=>{page=p;render()})}
 
@@ -39,11 +39,12 @@ function exportCsv(){const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
 
 export function initHistorial(){
   persist("hist",$("#h-filters"),debounce(()=>{page=1;render()}));$("#h-csv").onclick=exportCsv;
-  const act=async(e,id,a)=>{const h=historial.find(x=>x.id===id);loading(true);
+  const act=async(e,id,a)=>{const h=historial.find(x=>x.id===id);if(!h)return;if(a==="del"&&!confirm(`¿Eliminar el mensaje de ${h.nombre}? Esta acción no se puede deshacer.`))return;loading(true);
     try{if(a==="ver")openModal(`<h2>${esc(h.nombre)}</h2><dl><dt>Estado</dt><dd>${EST[h.estado]}</dd><dt>WhatsApp</dt><dd>${esc(h.whatsapp)}</dd><dt>Rubro</dt><dd>${esc(h.rubro)}</dd><dt>Ubicación</dt><dd>${esc(h.ciudad)}, ${esc(h.provincia)}</dd><dt>Contacto</dt><dd>${h.fecha} ${h.hora}</dd><dt>Actualizado</dt><dd>${new Date(h.actualizado).toLocaleString("es-AR")}</dd></dl><div class="msg"><h3>Mensaje utilizado</h3><textarea rows="10" readonly>${esc(h.mensaje)}</textarea></div>`);
      else if(a==="re"){await reenviar(h);toast("Recontacto registrado como pendiente. Confirmá el envío cuando lo mandes.")}
      else if(a==="ok"){await confirmarEnvio(id);toast("Envío confirmado")}
      else if(a==="resp"){await marcarRespuesta(id,e.target.checked);toast("Estado actualizado")}
+     else if(a==="del"){await del("historial_contactos",id);historial=historial.filter(x=>x.id!==id);render();document.dispatchEvent(new Event("datos"));toast("Mensaje eliminado")}
     }catch(err){toast("Error: "+err.message,"err");render()}loading(false)};
   $("#h-body").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(b)act(e,b.closest("tr").dataset.id,b.dataset.a)});
   $("#h-body").addEventListener("change",e=>{if(e.target.dataset.a==="resp")act(e,e.target.closest("tr").dataset.id,"resp")})}

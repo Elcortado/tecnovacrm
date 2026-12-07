@@ -10,7 +10,12 @@ Les dejo este video de 1 minuto 🎥 de un nuevo cliente, Estética Mantra de Ne
 Se adapta 100% a su local, sale $120.000 (se abona cuando está terminada ✅) e incluye 3 meses de soporte remoto sin cargo 🛠️.
 
 ¡Cuéntenme si les gustaría ver cómo quedaría para ustedes!`;
-export const armarMensaje=c=>(state.cfg.plantilla||DEFAULT_TPL).replace("{{NOMBRE}}",()=>c.nombre).replace("{{VIDEO}}",()=>state.cfg.videoUrl?"\n"+state.cfg.videoUrl:"");
+export function getPlantillas(cfg=state.cfg){
+  const list=Array.isArray(cfg.plantillas)?cfg.plantillas:[];
+  if(list.length)return list.map((p,i)=>({id:p.id||`tpl-${i}`,nombre:p.nombre||`Mensaje ${i+1}`,contenido:p.contenido||p.plantilla||""}));
+  return [{id:"principal",nombre:"Mensaje principal",contenido:cfg.plantilla||DEFAULT_TPL}];
+}
+export const armarMensaje=(c,contenido)=>{const tpl=contenido??(getPlantillas()[0].contenido||DEFAULT_TPL);return tpl.split("{{NOMBRE}}").join(c.nombre).split("{{VIDEO}}").join(state.cfg.videoUrl?"\n"+state.cfg.videoUrl:"")};
 
 export function toast(msg,type="ok"){const t=document.createElement("div");t.className="toast "+type;t.textContent=msg;$("#toasts").append(t);setTimeout(()=>t.remove(),4000)}
 export const loading=on=>{$("#loader").hidden=!on};
@@ -30,3 +35,4 @@ export function normWa(raw){let d=String(raw).replace(/\D/g,"");if(d.startsWith(
   const m=d.match(/^(\d{2,4})15(\d{6,8})$/);if(m&&(m[1]+m[2]).length===10)return"549"+m[1]+m[2];return""}
 export const waUrl=(num,msg)=>`https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
 export const hoy=()=>{const n=new Date();return{fecha:n.toLocaleDateString("sv-SE"),hora:n.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false})}};
+export function downloadCsv(filename,headers,rows){const quote=v=>`"${String(v??"").replace(/"/g,'""')}"`;const csv="\ufeff"+[headers,...rows].map(row=>row.map(quote).join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
