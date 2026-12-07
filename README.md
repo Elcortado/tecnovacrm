@@ -17,7 +17,8 @@ Para publicar: Firebase Hosting (`firebase init hosting` + `firebase deploy`), N
 El logotipo utilizado por la interfaz está en `logo.jpg`, con la identidad azul marino, azul eléctrico y cian de Tecnova.
 
 ## 4. Uso
-- **Cargar comercios**: provincias y localidades vienen de la API oficial GeoRef (datos.gob.ar), sin listas manuales.
+- **Cargar comercios**: primero consulta la API oficial GeoRef (datos.gob.ar). Si GeoRef no responde, utiliza `georef-provincias.json` y `georef-localidades.json` como respaldo local, con las 24 provincias y 4.141 localidades disponibles sin conexión.
+- El respaldo local se generó a partir del catálogo público de ubicaciones argentinas publicado en [iso3166-countries-argentina](https://github.com/MacroxW/iso3166-countries-argentina), cuyos datos se indican como provenientes de fuentes oficiales.
 - **WhatsApp**: se guarda en formato internacional (549 + área + número). Ingresá 10 dígitos (área sin 0 + número sin 15).
 - **Mensaje**: en la ficha del comercio. Se arma con la plantilla de Configuración; `{{NOMBRE}}` y `{{VIDEO}}` se reemplazan solos.
 - **Envío**: WhatsApp se abre con el texto listo; el envío lo confirma la persona. El contacto queda *Pendiente* hasta pulsar "Confirmar envío".
