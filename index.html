@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TECNOVA CRM – Gestión Comercial</title>
+<meta name="description" content="CRM comercial de Tecnova: tecnología que resuelve.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.jpg"><link rel="stylesheet" href="styles.css"></head><body>
+<!-- LOGIN -->
+<section id="login"><form id="login-form" class="card">
+  <img src="logo.jpg" alt="TECNOVA – Tecnología que resuelve" class="logo">
+  <p class="eyebrow">TECNOLOGÍA QUE RESUELVE</p><h1>CRM Gestión Comercial</h1>
+  <input id="l-mail" type="email" placeholder="Email" required autocomplete="username">
+  <input id="l-pass" type="password" placeholder="Contraseña" required autocomplete="current-password">
+  <p id="l-err" class="err"></p><button class="btn">Ingresar</button>
+</form></section>
+<!-- APP -->
+<div id="app" hidden>
+<aside id="side">
+  <div class="brand"><img src="logo.jpg" alt="TECNOVA"><span>TECNOVA <b>CRM</b></span></div>
+  <nav>
+    <button data-view="dashboard"><em>◈</em><span>Dashboard</span></button>
+    <button data-view="cargar"><em>＋</em><span>Cargar comercios</span></button>
+    <button data-view="base"><em>▤</em><span>Base de comercios</span></button>
+    <button data-view="historial"><em>✉</em><span>Historial de mensajes</span></button>
+    <button data-view="stats"><em>▥</em><span>Estadísticas</span></button>
+    <button data-view="config"><em>⚙</em><span>Configuración</span></button>
+  </nav>
+</aside>
+<main>
+<header><button id="burger" aria-label="Menú">☰</button><img src="logo.jpg" alt="" class="header-logo"><h2 id="title"></h2><span class="grow"></span><small id="user"></small><button id="logout" class="btn ghost">Salir</button></header>
+<div class="views">
+
+<section class="view" id="v-dashboard">
+  <div class="kpis">
+    <div class="kpi"><b id="k-com">0</b>Comercios</div><div class="kpi"><b id="k-env">0</b>Mensajes enviados</div>
+    <div class="kpi"><b id="k-resp">0</b>Respondieron</div><div class="kpi"><b id="k-pend">0</b>Pendientes</div>
+    <div class="kpi"><b id="k-pct">0%</b>Tasa de respuesta</div></div>
+  <div class="grid2"><div class="card"><h3>Comercios por provincia</h3><div id="d-prov"></div></div>
+  <div class="card"><h3>Mensajes por mes</h3><div id="d-mes"></div></div></div>
+</section>
+
+<section class="view" id="v-cargar" hidden>
+  <form id="f-com" class="card form"><h3 id="f-title">Nuevo comercio</h3>
+    <label>Provincia<select id="f-prov"></select></label>
+    <label>Ciudad<select id="f-ciudad" disabled><option value="">Elegí una provincia</option></select></label>
+    <label>Rubro<input id="f-rubro" list="rubros" placeholder="Ej: Estética y belleza"></label><datalist id="rubros"></datalist>
+    <label>Nombre del comercio<input id="f-nombre"></label>
+    <label>Instagram<input id="f-ig" placeholder="@usuario o URL"></label>
+    <label>Facebook<input id="f-fb" placeholder="Perfil o URL"></label>
+    <label>WhatsApp<input id="f-wa" inputmode="tel" placeholder="Ej: 3624 123456"></label>
+    <div class="row full"><button class="btn">GUARDAR COMERCIO</button><button type="button" id="f-clear" class="btn ghost">LIMPIAR FORMULARIO</button></div>
+  </form>
+</section>
+
+<section class="view" id="v-base" hidden>
+  <div class="card filters" id="c-filters">
+    <input id="c-q" placeholder="Buscar por nombre…"><select id="c-prov"></select><select id="c-ciudad"></select><select id="c-rubro"></select>
+    <select id="c-sort"><option value="nom">Nombre A-Z</option><option value="rec">Más recientes</option></select></div>
+  <div class="card tw"><table class="tbl"><thead><tr><th>Nombre</th><th>Rubro</th><th>Provincia</th><th>Ciudad</th><th>Instagram</th><th>Facebook</th><th>WhatsApp</th><th></th></tr></thead><tbody id="c-body"></tbody></table><div class="pager" id="c-pager"></div></div>
+</section>
+
+<section class="view" id="v-historial" hidden>
+  <div class="card filters" id="h-filters">
+    <input id="h-q" placeholder="Buscar comercio…"><input id="h-wa" placeholder="WhatsApp"><label>Fecha<input id="h-fecha" type="date"></label>
+    <label>Desde<input id="h-desde" type="date"></label><label>Hasta<input id="h-hasta" type="date"></label>
+    <select id="h-mes"><option value="">Mes</option><option value="01">Enero</option><option value="02">Febrero</option><option value="03">Marzo</option><option value="04">Abril</option><option value="05">Mayo</option><option value="06">Junio</option><option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select>
+    <select id="h-anio"></select><select id="h-rubro"></select><select id="h-prov"></select><select id="h-ciudad"></select>
+    <select id="h-estado"><option value="">Estado</option><option value="pendiente">Pendiente de confirmación</option><option value="enviado">Mensaje enviado</option><option value="respondio">Cliente respondió</option><option value="recontacto">Recontacto realizado</option></select>
+    <select id="h-sort"><option value="fd">Fecha ↓</option><option value="fa">Fecha ↑</option><option value="nom">Nombre A-Z</option></select>
+    <button id="h-csv" class="btn ghost" type="button">Exportar CSV</button></div>
+  <div class="card tw"><table class="tbl"><thead><tr><th>Comercio</th><th>WhatsApp</th><th>Rubro</th><th>Provincia</th><th>Ciudad</th><th>Fecha de envío</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="h-body"></tbody></table><div class="pager" id="h-pager"></div></div>
+</section>
+
+<section class="view" id="v-stats" hidden><div class="grid2">
+  <div class="card"><h3>Por provincia</h3><div id="s-prov"></div></div><div class="card"><h3>Por rubro</h3><div id="s-rubro"></div></div>
+  <div class="card"><h3>Por ciudad (top 10)</h3><div id="s-ciudad"></div></div><div class="card"><h3>Mensajes por mes</h3><div id="s-mes"></div></div>
+  <div class="card"><h3>Clientes que respondieron</h3><div id="s-resp" class="donutbox"></div></div></div></section>
+
+<section class="view" id="v-config" hidden>
+  <form id="cfg-form" class="card form"><h3>Configuración</h3>
+    <label class="full">Enlace del video de presentación<input id="cfg-video" placeholder="https://…"></label>
+    <label class="full">Plantilla del mensaje (usá {{NOMBRE}} y {{VIDEO}})<textarea id="cfg-tpl" rows="12"></textarea></label>
+    <div class="row full"><button class="btn">Guardar configuración</button><button type="button" id="cfg-reset" class="btn ghost">Restaurar plantilla</button></div></form>
+</section>
+</div></main></div>
+<div id="modal" hidden></div><div id="loader" hidden><i></i></div><div id="toasts"></div>
+<script type="module" src="app.js"></script></body></html>
