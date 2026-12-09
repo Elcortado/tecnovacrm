@@ -24,7 +24,10 @@ El logotipo utilizado por la interfaz está en `logo.jpg`, con la identidad azul
 - **Envío**: WhatsApp se abre con el texto listo; el envío lo confirma la persona. El contacto queda *Pendiente* hasta pulsar "Confirmar envío".
 - **Mensajes enviados y recontacto**: al confirmar el envío del primer mensaje, el comercio queda registrado en **Mensajes enviados** y se agenda automáticamente un recordatorio a las 48 horas. La sección conserva todos los filtros, permite filtrar recordatorios disponibles o pendientes y habilita **Enviar recontacto** cuando se cumple el plazo. El recontacto crea un registro nuevo; el anterior no se modifica.
 - **Resultado de la respuesta**: cada mensaje permite clasificar la respuesta como **Contacto positivo**, **Está en duda** o **Contacto negativo**. La clasificación funciona tanto para el primer contacto como para el recontacto y se refleja en Estadísticas.
+- **Clientes adheridos**: desde la vista **Clientes** podés seleccionar un comercio de la base y asignarle la categoría **Mantenimiento mensual** o **Cambio único**, junto con el plan de **un pago**, **2 cuotas** o **3 cuotas**. Se guarda la fecha del último pago, las cuotas abonadas y el próximo vencimiento; para planes en cuotas el recordatorio se calcula automáticamente a 30 días. El botón **Registrar cuota** actualiza el pago y mueve el siguiente recordatorio otros 30 días. La ficha se puede editar en cualquier momento para cambiar la categoría o el plan, y la vista tiene filtros y exportación CSV.
 - **Estados**: Pendiente → Mensaje enviado / Recontacto realizado → Cliente respondió (casilla "Cliente se contactó"; al desmarcar vuelve al estado previo).
 
 ## 5. Colecciones
-`comercios`, `historial_contactos` (un documento por contacto), `configuracion/general` (videoUrl, plantilla).
+`comercios` (incluye los campos de cliente cuando `esCliente` es verdadero), `historial_contactos` (un documento por contacto), `configuracion/general` (videoUrl, plantilla).
+
+Campos de clientes: `esCliente`, `categoriaCliente`, `planPago`, `cuotasTotales`, `cuotasPagadas`, `fechaPago` y `proximoPago`.

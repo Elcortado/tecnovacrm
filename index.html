@@ -20,6 +20,7 @@
     <button data-view="dashboard"><em>◈</em><span>Dashboard</span></button>
     <button data-view="cargar"><em>＋</em><span>Cargar comercios</span></button>
     <button data-view="base"><em>▤</em><span>Base de comercios</span></button>
+    <button data-view="clientes"><em>◉</em><span>Clientes</span></button>
     <button data-view="historial"><em>✉</em><span>Mensajes enviados</span></button>
     <button data-view="stats"><em>▥</em><span>Estadísticas</span></button>
     <button data-view="config"><em>⚙</em><span>Configuración</span></button>
@@ -47,6 +48,18 @@
     <label>Instagram<input id="f-ig" placeholder="@usuario o URL"></label>
     <label>Facebook<input id="f-fb" placeholder="Perfil o URL"></label>
     <label>WhatsApp<input id="f-wa" inputmode="tel" placeholder="Ej: 3624 123456"></label>
+    <label class="client-toggle full"><span><input id="f-cliente" type="checkbox"> Este comercio se adhirió como cliente</span><small>Activa la ficha comercial, el plan de pago y los recordatorios.</small></label>
+    <div id="f-client-data" class="full client-data" hidden>
+      <div class="client-data-head"><div><h3>Datos del cliente</h3><p class="muted">Podés modificar la categoría o el plan cuando el cliente lo necesite.</p></div></div>
+      <div class="client-fields">
+        <label>Categoría<select id="f-categoria"><option value="mantenimiento_mensual">Mantenimiento mensual</option><option value="cambio_unico">Cambio único</option></select></label>
+        <label>Plan de pago<select id="f-plan"><option value="un_pago">Un solo pago</option><option value="2_cuotas">Plan de 2 cuotas</option><option value="3_cuotas">Plan de 3 cuotas</option></select></label>
+        <label>Fecha del último pago<input id="f-fecha-pago" type="date"></label>
+        <label>Cuotas abonadas<input id="f-cuotas-pagadas" type="number" min="1" max="3" value="1"></label>
+        <label>Próximo vencimiento<input id="f-proximo-pago" type="date" readonly></label>
+      </div>
+      <p id="f-payment-help" class="muted client-help"></p>
+    </div>
     <div class="row full"><button class="btn">GUARDAR COMERCIO</button><button type="button" id="f-clear" class="btn ghost">LIMPIAR FORMULARIO</button></div>
   </form>
 </section>
@@ -57,6 +70,16 @@
     <select id="c-sort"><option value="nom">Nombre A-Z</option><option value="rec">Más recientes</option></select></div>
   <div class="toolbar"><span class="muted">Usá este archivo para respaldar la base o migrarla a otro CRM.</span><button id="c-csv" class="btn ghost" type="button">EXPORTAR COMERCIOS</button></div>
   <div class="card tw"><table class="tbl"><thead><tr><th>Nombre</th><th>Rubro</th><th>Provincia</th><th>Ciudad</th><th>Instagram</th><th>Facebook</th><th>WhatsApp</th><th></th></tr></thead><tbody id="c-body"></tbody></table><div class="pager" id="c-pager"></div></div>
+</section>
+
+<section class="view" id="v-clientes" hidden>
+  <div class="client-overview"><div><p class="eyebrow">CARTERA ACTIVA</p><h2>Clientes adheridos</h2><p class="muted">Gestioná categorías, pagos y vencimientos de cada comercio cliente.</p></div><button id="cl-add" class="btn" type="button">＋ ADHERIR COMERCIO</button></div>
+  <div class="client-kpis"><div class="kpi"><b id="cl-total">0</b>Clientes</div><div class="kpi"><b id="cl-monthly">0</b>Mantenimiento mensual</div><div class="kpi"><b id="cl-due">0</b>Pagos pendientes</div><div class="kpi"><b id="cl-complete">0</b>Planes completos</div></div>
+  <div class="card filters" id="cl-filters">
+    <input id="cl-q" placeholder="Buscar cliente o comercio…"><select id="cl-categoria"><option value="">Categoría</option><option value="mantenimiento_mensual">Mantenimiento mensual</option><option value="cambio_unico">Cambio único</option></select><select id="cl-plan"><option value="">Plan de pago</option><option value="un_pago">Un solo pago</option><option value="2_cuotas">Plan de 2 cuotas</option><option value="3_cuotas">Plan de 3 cuotas</option></select><select id="cl-pago"><option value="">Estado de pago</option><option value="pendiente">Pago pendiente</option><option value="proximo">Próximo vencimiento</option><option value="completo">Plan completo</option></select><select id="cl-prov"></select><select id="cl-ciudad"></select><select id="cl-sort"><option value="nombre">Nombre A-Z</option><option value="vencimiento">Vencimiento más próximo</option><option value="reciente">Últimos pagos</option></select>
+  </div>
+  <div class="toolbar"><span class="muted">El recordatorio se calcula 30 días después del último pago registrado.</span><button id="cl-csv" class="btn ghost" type="button">EXPORTAR CLIENTES</button></div>
+  <div class="card tw"><table class="tbl clients-table"><thead><tr><th>Comercio</th><th>Categoría</th><th>Plan</th><th>Pago</th><th>Último pago</th><th>Próximo vencimiento</th><th>Acciones</th></tr></thead><tbody id="cl-body"></tbody></table><div class="pager" id="cl-pager"></div></div>
 </section>
 
 <section class="view" id="v-historial" hidden>
