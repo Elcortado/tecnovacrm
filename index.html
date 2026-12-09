@@ -20,7 +20,7 @@
     <button data-view="dashboard"><em>◈</em><span>Dashboard</span></button>
     <button data-view="cargar"><em>＋</em><span>Cargar comercios</span></button>
     <button data-view="base"><em>▤</em><span>Base de comercios</span></button>
-    <button data-view="historial"><em>✉</em><span>Historial de mensajes</span></button>
+    <button data-view="historial"><em>✉</em><span>Mensajes enviados</span></button>
     <button data-view="stats"><em>▥</em><span>Estadísticas</span></button>
     <button data-view="config"><em>⚙</em><span>Configuración</span></button>
   </nav>
@@ -66,9 +66,10 @@
     <select id="h-mes"><option value="">Mes</option><option value="01">Enero</option><option value="02">Febrero</option><option value="03">Marzo</option><option value="04">Abril</option><option value="05">Mayo</option><option value="06">Junio</option><option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select>
     <select id="h-anio"></select><select id="h-rubro"></select><select id="h-prov"></select><select id="h-ciudad"></select>
     <select id="h-estado"><option value="">Estado</option><option value="pendiente">Pendiente de confirmación</option><option value="enviado">Mensaje enviado</option><option value="respondio">Cliente respondió</option><option value="recontacto">Recontacto realizado</option></select>
+    <select id="h-recordatorio"><option value="">Recordatorio 48 hs</option><option value="disponible">Recontactar ahora</option><option value="pendiente">Esperando 48 hs</option><option value="sin">Sin recordatorio</option></select>
     <select id="h-sort"><option value="fd">Fecha ↓</option><option value="fa">Fecha ↑</option><option value="nom">Nombre A-Z</option></select>
     <button id="h-csv" class="btn ghost" type="button">Exportar CSV</button></div>
-  <div class="card tw"><table class="tbl"><thead><tr><th>Comercio</th><th>WhatsApp</th><th>Rubro</th><th>Provincia</th><th>Ciudad</th><th>Fecha de envío</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="h-body"></tbody></table><div class="pager" id="h-pager"></div></div>
+  <div class="card tw"><table class="tbl"><thead><tr><th>Comercio</th><th>WhatsApp</th><th>Rubro</th><th>Provincia</th><th>Ciudad</th><th>Fecha de envío</th><th>Estado</th><th>Recordatorio</th><th>Acciones</th></tr></thead><tbody id="h-body"></tbody></table><div class="pager" id="h-pager"></div></div>
 </section>
 
 <section class="view" id="v-stats" hidden><div class="grid2">
