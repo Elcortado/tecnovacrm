@@ -3,6 +3,7 @@ export const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.quer
 export const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const state={cfg:{}};
 export const EST={pendiente:"Pendiente de confirmación",enviado:"Mensaje enviado",respondio:"Cliente respondió",recontacto:"Recontacto realizado"};
+export const RESP={positivo:"Contacto positivo",duda:"Está en duda",negativo:"Contacto negativo"};
 export const DEFAULT_TPL=`Hola equipo de {{NOMBRE}} ! 👋✨ ¿Cómo están? Estuve viendo el Instagram del centro y me encantó cómo trabajan. Soy Alejandro, de Tecnova 💻; hacemos páginas web a medida para centros de estética y belleza, con un gestor de turnos que llega directo a su WhatsApp 📲.
 
 Les dejo este video de 1 minuto 🎥 de un nuevo cliente, Estética Mantra de Neuquén, para que vean en acción cómo queda la web y cómo llegan los turnos al WhatsApp.{{VIDEO}}

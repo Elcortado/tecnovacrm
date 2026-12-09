@@ -23,6 +23,7 @@ El logotipo utilizado por la interfaz está en `logo.jpg`, con la identidad azul
 - **Mensaje**: en la ficha del comercio. Se arma con la plantilla de Configuración; `{{NOMBRE}}` y `{{VIDEO}}` se reemplazan solos.
 - **Envío**: WhatsApp se abre con el texto listo; el envío lo confirma la persona. El contacto queda *Pendiente* hasta pulsar "Confirmar envío".
 - **Mensajes enviados y recontacto**: al confirmar el envío del primer mensaje, el comercio queda registrado en **Mensajes enviados** y se agenda automáticamente un recordatorio a las 48 horas. La sección conserva todos los filtros, permite filtrar recordatorios disponibles o pendientes y habilita **Enviar recontacto** cuando se cumple el plazo. El recontacto crea un registro nuevo; el anterior no se modifica.
+- **Resultado de la respuesta**: cada mensaje permite clasificar la respuesta como **Contacto positivo**, **Está en duda** o **Contacto negativo**. La clasificación funciona tanto para el primer contacto como para el recontacto y se refleja en Estadísticas.
 - **Estados**: Pendiente → Mensaje enviado / Recontacto realizado → Cliente respondió (casilla "Cliente se contactó"; al desmarcar vuelve al estado previo).
 
 ## 5. Colecciones
